@@ -1,49 +1,62 @@
-const author = "Hemlal Dulal";
+import { PROFILE } from "../constants/profile.mjs";
+
+const author = PROFILE.name;
+const url = PROFILE.website;
 
 const description =
-	"Software developer from Sindhupalchok, Nepal, who loves to develop beautiful websites, single page applications, customer relationship management or code from scratch using React and Next.js";
-const url = "https://hemlal-dulal-portfolio.vercel.app/";
+	"Hemlal Dulal — AI Engineer and Full-Stack Developer. MSc Artificial Intelligence (University of East London) with three years of professional engineering across React, Node.js and Python. Machine learning, deep learning, RAG and agentic AI systems, shipped to production.";
+
 export const AppMetadata = {
-	metadataBase: new URL("https://hemlal-dulal-portfolio.vercel.app/"),
+	metadataBase: new URL(url),
 	title: {
-		default: `Portfolio | ${author}`,
+		default: `${author} — ${PROFILE.title}`,
 		template: `%s | ${author}`
 	},
-	description: description,
+	description,
 	icons: {
 		icon: "/favicon.png"
 	},
 	keywords: [
 		"Hemlal Dulal",
-		"Hemlal Dulal	 - software developer",
-		"Frontend developer",
-		"Flutter developer",
-		"Portfolio website",
-		"Frontend Developer Portfolio"
+		"AI Engineer",
+		"Machine Learning Engineer",
+		"Deep Learning",
+		"Agentic AI",
+		"Generative AI",
+		"LLM Engineer",
+		"RAG",
+		"MSc Artificial Intelligence",
+		"University of East London",
+		"Full Stack Developer",
+		"React developer",
+		"Next.js",
+		"Python",
+		"Portfolio"
 	],
 	creator: author,
-	authors: [{ name: author, url: url }],
-	colorScheme: "dark",
+	authors: [{ name: author, url }],
+	alternates: {
+		canonical: url
+	},
 	openGraph: {
-		title: `${author} | Portfolio`,
-		description: description,
-		url: url,
+		title: `${author} — ${PROFILE.title}`,
+		description,
+		url,
 		siteName: `${author} | Portfolio`,
 		images: [
 			{
 				url: "https://res.cloudinary.com/dbfnqdw33/image/upload/w_1400,h_650,c_fill,q_100/ping3gv2knqi3tk3uh7m.jpg",
-				width: 800,
-				height: 600,
-				alt: "My personal portfolio website"
-			},
-			{
-				url: "https://res.cloudinary.com/dbfnqdw33/image/upload/w_1400,h_650,c_fill,q_100/ping3gv2knqi3tk3uh7m.jpg",
-				width: 1800,
-				height: 1600,
-				alt: "My personal portfolio website"
+				width: 1200,
+				height: 630,
+				alt: `${author} — ${PROFILE.title}`
 			}
 		],
-		locale: "en-US",
+		locale: "en_US",
 		type: "website"
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: `${author} — ${PROFILE.title}`,
+		description
 	}
 };

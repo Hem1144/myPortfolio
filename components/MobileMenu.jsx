@@ -1,67 +1,83 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BsGrid } from "react-icons/bs";
+import { FiMenu, FiX } from "react-icons/fi";
+import { HiArrowDownTray } from "react-icons/hi2";
+import { m, AnimatePresence } from "framer-motion";
 import { ConnectMedia, Menu } from "components";
-import {
-	animate,
-	animateMobile,
-	exit,
-	exitMobile,
-	initial,
-	initialMobile,
-	transition
-} from "utils";
-import { m, AnimatePresence, domAnimation, LazyMotion } from "framer-motion";
-import { IoMdClose } from "react-icons/io";
+import { PROFILE } from "../constants";
 
-export function MobileMenu() {
-	let [isOpen, setIsOpen] = useState(false);
+export function MobileMenu({ activeId = "" }) {
+	const [isOpen, setIsOpen] = useState(false);
 
-	const onClose = () => setIsOpen(false);
-	const onOpen = () => setIsOpen(true);
+	const close = () => setIsOpen(false);
 
+	/* Lock background scroll and allow Escape to dismiss while the drawer is up. */
 	useEffect(() => {
-		document.body.style.overflow = isOpen ? "hidden" : "auto";
+		document.body.style.overflow = isOpen ? "hidden" : "";
+
+		const onKeyDown = (event) => {
+			if (event.key === "Escape") close();
+		};
+
+		window.addEventListener("keydown", onKeyDown);
+
+		return () => {
+			document.body.style.overflow = "";
+			window.removeEventListener("keydown", onKeyDown);
+		};
 	}, [isOpen]);
 
 	return (
-		<LazyMotion features={domAnimation}>
-			<m.button
-				className="p-2"
-				onClick={onOpen}
-				title="Open menu"
-				initial={initial}
-				animate={animate}
-				exit={exit}
-				transition={transition}
+		<>
+			<button
+				type="button"
+				onClick={() => setIsOpen(true)}
+				aria-label="Open menu"
+				aria-expanded={isOpen}
+				className="flex-center h-10 w-10 rounded-full border border-line bg-glass text-mist-bright transition-colors hover:bg-glass-strong md:hidden"
 			>
-				<BsGrid />
-			</m.button>
+				<FiMenu size={18} />
+			</button>
 
 			<AnimatePresence>
 				{isOpen && (
 					<m.div
-						className={`backdrop-blur-md fixed left-0 right-0 top-0 min-h-screen z-50`}
-						initial={initialMobile}
-						animate={animateMobile}
-						exit={exitMobile}
+						role="dialog"
+						aria-modal="true"
+						aria-label="Site menu"
+						className="fixed inset-0 z-[60] bg-ink-950/95 backdrop-blur-xl md:hidden"
+						initial={{ opacity: 0, y: "-4%" }}
+						animate={{ opacity: 1, y: "0%" }}
+						exit={{ opacity: 0, y: "-4%" }}
+						transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
 					>
-						<header className="p-6 flex items-center justify-between border-b border-b-brand-light z-10">
-							<ConnectMedia />
+						<div className="container-md flex h-16 items-center justify-end sm:h-20">
 							<button
-								onClick={onClose}
-								className="w-10 h-10 inline-flex items-center justify-center"
+								type="button"
+								onClick={close}
+								aria-label="Close menu"
+								className="flex-center h-10 w-10 rounded-full border border-line bg-glass text-mist-bright"
 							>
-								<IoMdClose size="24" />
+								<FiX size={18} />
 							</button>
-						</header>
-						<div className="px-6 py-10">
-							<Menu onClick={onClose} />
+						</div>
+
+						<div className="container-md flex flex-col gap-10 pt-8">
+							<Menu orientation="vertical" activeId={activeId} onNavigate={close} />
+
+							<a href={PROFILE.resumeFile} download onClick={close} className="btn-primary w-full">
+								<HiArrowDownTray aria-hidden="true" />
+								Download Résumé
+							</a>
+
+							<div className="border-t border-line pt-8">
+								<ConnectMedia />
+							</div>
 						</div>
 					</m.div>
 				)}
 			</AnimatePresence>
-		</LazyMotion>
+		</>
 	);
 }

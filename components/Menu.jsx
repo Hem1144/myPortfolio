@@ -1,65 +1,47 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { LazyMotion, domAnimation, m } from "framer-motion";
-import { useScrollTo } from "hooks";
-import { BsArrowReturnLeft } from "react-icons/bs";
-import { initial, animate, exit, transition } from "utils";
-import { MENU_OPTIONS, SITE_ROUTES, SITE_STRINGS } from "../constants";
+import { MENU_OPTIONS } from "../constants";
 
-export function Menu({ onClick = () => {} }) {
-	let content, mainMenu, backMenu;
-	const pathname = usePathname();
-	const { scrollToEl } = useScrollTo();
+/**
+ * Shared navigation list. Rendered horizontally in the desktop header and
+ * vertically inside the mobile drawer.
+ *
+ * Links are plain anchors: `scroll-behavior` and `scroll-padding-top` in
+ * base.css give smooth, header-aware scrolling without any JS.
+ */
+export function Menu({ orientation = "horizontal", activeId = "", onNavigate = () => {} }) {
+	if (MENU_OPTIONS.length === 0) return null;
 
-	const sortAscending = (a, b) => a.id - b.id;
+	const isVertical = orientation === "vertical";
 
-	const handleOnClick = (e) => {
-		scrollToEl(e);
-		window.setTimeout(() => onClick(), 350);
-	};
-
-	mainMenu = (
-		<m.nav initial={initial} animate={animate} exit={exit} transition={transition} role="menu">
-			<ul className="flex justify-center gap-5 flex-col md:flex-row items-start md:items-center">
-				{MENU_OPTIONS.sort(sortAscending).map((menuItem) => (
-					<li key={menuItem.id}>
-						<a
-							href={menuItem.url}
-							title={menuItem.name}
-							onClick={handleOnClick}
-							className="relative text-xl hover:no-underline after:absolute after:left-0 after:-bottom-[3px] after:h-[2px] after:w-0 after:bg-[#44B24A] after:transition-width after:duration-300 after:ease-in-out hover:after:w-full"
-						>
-							{menuItem.name}
-						</a>
-					
-					</li>
-				))}
-			</ul>
-		</m.nav>
-	);
-
-	backMenu = (
-		<m.div initial={initial} animate={animate} exit={exit} transition={transition}>
-			<Link
-				href={SITE_ROUTES.home}
-				title={SITE_STRINGS.backToMainPageTitle}
-				className="icon-link-btn"
+	return (
+		<nav aria-label="Section navigation">
+			<ul
+				className={isVertical ? "flex flex-col gap-1" : "flex items-center gap-1 rounded-full p-1"}
 			>
-				<span>
-					<BsArrowReturnLeft />
-				</span>
-				{SITE_STRINGS.backToMainText}
-			</Link>
-		</m.div>
+				{MENU_OPTIONS.map((item) => {
+					const isActive = activeId === item.url.replace("#", "");
+
+					return (
+						<li key={item.id}>
+							<a
+								href={item.url}
+								onClick={onNavigate}
+								aria-current={isActive ? "true" : undefined}
+								className={`relative block rounded-full transition-colors duration-300 ${
+									isVertical ? "px-4 py-3 text-2xl font-semibold" : "px-4 py-2 text-sm font-medium"
+								} ${
+									isActive
+										? "text-accent-300 bg-accent-400/10"
+										: "text-mist hover:text-mist-bright hover:bg-glass-strong"
+								}`}
+							>
+								{item.name}
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		</nav>
 	);
-
-	content = pathname === SITE_ROUTES.projects ? backMenu : mainMenu;
-
-	if (MENU_OPTIONS.length === 0) {
-		return null;
-	}
-
-	return <LazyMotion features={domAnimation}>{content}</LazyMotion>;
 }

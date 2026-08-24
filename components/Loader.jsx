@@ -1,21 +1,11 @@
-
-export function Loader({ textClassNames = "" }) {
+export function Loader({ label = "Loading" }) {
 	return (
-		<div className="flex-center flex-col gap-5 ite">
-			<div className="loader">
-                <p className="text">
-                    <span className="letter letter1">L</span>
-                    <span className="letter letter2">o</span>
-                    <span className="letter letter3">a</span>
-                    <span className="letter letter4">d</span>
-                    <span className="letter letter5">i</span>
-                    <span className="letter letter6">n</span>
-                    <span className="letter letter7">g</span>
-                    <span className="letter letter8">.</span>
-                    <span className="letter letter9">.</span>
-                    <span className="letter letter10">.</span>
-                </p>
-            </div>
+		<div role="status" aria-live="polite" className="flex-center flex-col gap-4 py-16">
+			<span
+				aria-hidden="true"
+				className="h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent-400"
+			/>
+			<span className="text-sm text-mist-dim">{label}…</span>
 		</div>
 	);
 }

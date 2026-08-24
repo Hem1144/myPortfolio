@@ -1,30 +1,23 @@
 "use client";
 
-import Link from "next/link";
-import { useScrollTo } from "hooks";
-import { IoIosArrowDropup } from "react-icons/io";
+import { IoArrowUp } from "react-icons/io5";
 
 export function ScrollTop() {
-	const { scrollToEl } = useScrollTo();
-
-	const onClick = (e) => {
-		scrollToEl(e);
-	};
+	const onClick = () =>
+		window.scrollTo({
+			top: 0,
+			behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+		});
 
 	return (
-		<Link
-			href="#intro"
+		<button
+			type="button"
 			onClick={onClick}
-			aria-label="Scroll to top"
-			className="relative flex group"
+			aria-label="Scroll back to top"
+			title="Back to top"
+			className="flex-center h-11 w-11 rounded-full border border-line bg-glass text-mist transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-accent-400/50 hover:text-accent-400"
 		>
-			<IoIosArrowDropup size={28} />
-			<span
-				className="group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity bg-gray-800 text-sm text-gray-100 rounded-md absolute left-1/2
-    -translate-x-1/2 translate-y-full opacity-0 mt-3 mx-auto px-2 w-max"
-			>
-				Scroll to top
-			</span>
-		</Link>
+			<IoArrowUp size={18} />
+		</button>
 	);
 }

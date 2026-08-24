@@ -1,30 +1,28 @@
 "use client";
 
-import { LazyMotion, domAnimation, m } from "framer-motion";
-import { initial, animate, exit, transition } from "utils/motions";
 import { SOCIAL_MEDIA } from "../constants";
 
-export function ConnectMedia() {
+export function ConnectMedia({ size = "md" }) {
+	const isSmall = size === "sm";
+
 	return (
-		<LazyMotion features={domAnimation}>
-			<m.nav role="menu" initial={initial} animate={animate} exit={exit} transition={transition}>
-				<ul className="  flex    flex-col py-4 px-2  rounded-full bg-white items-center gap-5">
-					{SOCIAL_MEDIA.map((item) => (
-						<li key={item.id}>
-							<a
-								href={item.url}
-								target="_blank"
-								aria-label={item.title}
-								title={item.title}
-								className="text-2xl text-[#44B24A]"
-							
-							>
-								{item.icon}
-							</a>
-						</li>
-					))}
-				</ul>
-			</m.nav>
-		</LazyMotion>
+		<ul className="flex items-center gap-2">
+			{SOCIAL_MEDIA.map((item) => (
+				<li key={item.id}>
+					<a
+						href={item.url}
+						target={item.url.startsWith("mailto:") ? undefined : "_blank"}
+						rel="noreferrer noopener"
+						aria-label={item.title}
+						title={item.title}
+						className={`flex-center rounded-full border border-line bg-glass text-mist transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-accent-400/50 hover:text-accent-400 ${
+							isSmall ? "h-9 w-9 text-sm" : "h-11 w-11 text-base"
+						}`}
+					>
+						{item.icon}
+					</a>
+				</li>
+			))}
+		</ul>
 	);
 }

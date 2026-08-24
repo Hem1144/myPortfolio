@@ -1,17 +1,19 @@
-"use client";
-
-import { WelcomeSection, AboutSection, TechnologiesSection, ProjectsSection ,} from "app/sections";
+import {
+	HeroSection,
+	AboutSection,
+	SkillsSection,
+	ProjectsSection,
+	ContactSection
+} from "app/sections";
 
 export default function Page() {
 	return (
-		<div className="container-md">
-			<WelcomeSection />
+		<main id="main" className="container-md">
+			<HeroSection />
 			<AboutSection />
-			<TechnologiesSection />
+			<SkillsSection />
 			<ProjectsSection />
-		
-		
-	
-		</div>
+			<ContactSection />
+		</main>
 	);
 }

@@ -1,4 +1,5 @@
 @tailwind utilities;
+
 @layer utilities {
 	.hide-scroll-bar::-webkit-scrollbar {
 		display: none;
@@ -9,5 +10,24 @@
 	}
 	.flex-center {
 		@apply flex items-center justify-center;
+	}
+
+	/* Faint technical grid, masked to fade out toward the edges. */
+	.grid-bg {
+		background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+		background-size: 56px 56px;
+		-webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%);
+		mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 40%, transparent 100%);
+	}
+
+	/* Edge fade for horizontally scrolling strips (the marquee). */
+	.fade-x {
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+	}
+
+	.text-shadow-glow {
+		text-shadow: 0 0 32px rgba(52, 211, 153, 0.35);
 	}
 }

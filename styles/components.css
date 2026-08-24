@@ -1,28 +1,69 @@
 @tailwind components;
 
 @layer components {
-	.section {
-		@apply py-12 md:py-16;
-	}
+	/* ── Layout ─────────────────────────────────────────────────────────── */
 	.container-md {
-		@apply max-w-7xl mx-auto px-4;
+		@apply w-full max-w-6xl mx-auto px-5 sm:px-6 lg:px-8;
+	}
+	.section {
+		@apply scroll-mt-24 py-20 md:py-28;
+	}
+
+	/* ── Typography ─────────────────────────────────────────────────────── */
+	.eyebrow {
+		@apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-400;
+	}
+	.gradient-text {
+		@apply bg-clip-text text-transparent bg-gradient-to-r from-accent-300 via-accent-400 to-cyanic;
+	}
+	.lede {
+		@apply text-mist text-base sm:text-lg leading-relaxed max-w-prose;
 	}
 	mark {
-		@apply bg-transparent text-[#44B24A];
+		@apply bg-clip-text text-transparent bg-gradient-to-r from-accent-300 via-accent-400 to-cyanic font-semibold;
 	}
+
+	/* ── Surfaces ───────────────────────────────────────────────────────── */
+	.card {
+		@apply relative rounded-2xl border border-line bg-glass shadow-inset backdrop-blur-sm;
+	}
+	.card-hover {
+		@apply transition duration-300 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:bg-glass-strong hover:shadow-lift;
+	}
+
+	/* ── Buttons ────────────────────────────────────────────────────────── */
 	.btn {
-		@apply min-h-[40px] px-4 rounded-md bg-[#44B24A] text-white inline-flex items-center justify-center whitespace-nowrap align-middle transition-colors duration-200 ease-linear relative hover:bg-blue-normal  focus:ring-1 focus:ring-blue-normal;
+		@apply inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full text-sm font-semibold
+			whitespace-nowrap transition duration-300 ease-out-expo;
 	}
-	.heading-divider {
-		@apply flex items-center font-extrabold text-3xl md:text-4xl relative w-full uppercase gap-4 bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-green-700 after:h-[1px] after:flex-1 after:bg-inherited text-brand-dark dark:text-brand-light;
+	.btn-primary {
+		@apply btn bg-accent-400 text-ink-950 hover:bg-accent-300 hover:shadow-glow active:scale-[0.98];
 	}
-	.icon-link-btn {
-		@apply flex-center gap-2.5 px-2 p-1 rounded transition-colors hover:bg-badge-light dark:hover:bg-badge-dark;
+	.btn-ghost {
+		@apply btn border border-line-strong text-mist-bright bg-glass hover:bg-glass-strong hover:border-accent-400/50 active:scale-[0.98];
 	}
-	.icon-link-btn--outline {
-		@apply border border-badge-dark;
+	.btn-quiet {
+		@apply inline-flex items-center gap-2 text-sm font-medium text-mist transition-colors hover:text-accent-400;
 	}
-	.icon-link-btn--active {
-		@apply bg-badge-light dark:bg-badge-dark;
+
+	/* ── Chips / badges ─────────────────────────────────────────────────── */
+	.chip {
+		@apply inline-flex items-center gap-1.5 rounded-full border border-line bg-glass px-3 py-1 text-xs font-medium text-mist transition-colors;
+	}
+	.chip-core {
+		@apply border-accent-400/30 bg-accent-400/10 text-accent-200;
+	}
+	.chip-warn {
+		@apply border-amberic/40 bg-amberic/10 text-amberic;
+	}
+
+	/* ── Timeline (About) ───────────────────────────────────────────────── */
+	.timeline {
+		@apply relative pl-8 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px
+			before:bg-gradient-to-b before:from-accent-400/60 before:via-line-strong before:to-transparent;
+	}
+	/* Pulled back by the rail's own padding (pl-8) so the dot centres on the line. */
+	.timeline-dot {
+		@apply absolute -left-8 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent-400 bg-ink-950;
 	}
 }

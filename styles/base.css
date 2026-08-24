@@ -1,6 +1,76 @@
 @tailwind base;
+
 @layer base {
+	:root {
+		color-scheme: dark;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		/* Keeps anchored sections clear of the sticky header. */
+		scroll-padding-top: 6rem;
+		-webkit-tap-highlight-color: transparent;
+	}
+
 	body {
-		@apply      bg-[#232332] text-white  dark:text-white;
+		@apply bg-ink-950 text-mist-bright font-sans antialiased;
+		/* Two soft accent glows anchored top-left and top-right of the page. */
+		background-image: radial-gradient(
+				50rem 30rem at 12% -8%,
+				rgba(16, 185, 129, 0.14),
+				transparent 60%
+			),
+			radial-gradient(44rem 28rem at 92% 2%, rgba(56, 189, 248, 0.1), transparent 60%);
+		background-repeat: no-repeat;
+		background-attachment: fixed;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply text-mist-bright tracking-tight;
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	::selection {
+		@apply bg-accent-400/30 text-white;
+	}
+
+	/* Visible, consistent keyboard focus across the whole site. */
+	:focus-visible {
+		@apply outline-none ring-2 ring-accent-400 ring-offset-2 ring-offset-ink-950 rounded-sm;
+	}
+
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-track {
+		@apply bg-ink-950;
+	}
+	::-webkit-scrollbar-thumb {
+		@apply bg-ink-700 rounded-full border-2 border-solid border-ink-950;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		@apply bg-ink-600;
+	}
+
+	/* Respect the OS "reduce motion" setting: no parallax, no long transitions. */
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 }

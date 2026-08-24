@@ -2,43 +2,38 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import ClipLoader from "react-spinners/ClipLoader";
-import { Loader } from "components";
+import { PROFILE } from "../../constants";
 
-// const override: CSSProperties = {
-//     display: "block",
-//     margin: "0 auto",
-//     borderColor: "red",
-//   };
-
-const DownloadPage = () => {
+/**
+ * Convenience route for links shared elsewhere (LinkedIn, email signature):
+ * /download starts the CV download, then returns to the homepage.
+ */
+export default function DownloadPage() {
 	const router = useRouter();
 
 	useEffect(() => {
-		fetch("HemlalDulal_Resume.pdf").then((response) => {
-			response.blob().then((blob) => {
-				// Creating new object of PDF file
-				const fileURL = window.URL.createObjectURL(blob);
-				// Setting various property values
-				let alink = document.createElement("a");
-				alink.href = fileURL;
-				alink.download = "HemlalDulal_Resume.pdf";
-				alink.click();
-			});
-		});
-	}, []);
+		const link = document.createElement("a");
+		link.href = PROFILE.resumeFile;
+		link.download = PROFILE.resumeFile.replace("/", "");
+		document.body.appendChild(link);
+		link.click();
+		link.remove();
 
-	setTimeout(() => {
-		router.push("/");
-	}, 3000);
+		const timer = setTimeout(() => router.push("/"), 2000);
+
+		return () => clearTimeout(timer);
+	}, [router]);
 
 	return (
-		<>
-			<div className=" flex justify-center items-center   min-h-[50vh]">
-				<Loader />
-			</div>
-		</>
+		<main className="container-md flex min-h-[60vh] flex-col items-center justify-center gap-6 pt-24 text-center">
+			<h1 className="text-2xl font-bold">Downloading CV…</h1>
+			<p className="text-mist">
+				If nothing happens,{" "}
+				<a href={PROFILE.resumeFile} download className="text-accent-400 underline">
+					download it directly
+				</a>
+				.
+			</p>
+		</main>
 	);
-};
-
-export default DownloadPage;
+}

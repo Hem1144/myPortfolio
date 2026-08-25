@@ -126,14 +126,6 @@ export function HeroSection() {
 								/>
 							</div>
 						</div>
-
-						{/* Floating credential card */}
-						<div className="absolute -bottom-4 -left-6 animate-float rounded-2xl border border-line bg-ink-900/90 px-4 py-3 shadow-lift backdrop-blur-md sm:-left-10">
-							<p className="text-xs font-semibold uppercase tracking-wider text-accent-400">
-								MSc Artificial Intelligence
-							</p>
-							<p className="text-sm text-mist">University of East London</p>
-						</div>
 					</div>
 				</Reveal>
 			</div>

@@ -14,5 +14,5 @@ export { PROFILE, HIGHLIGHTS } from "./profile.mjs";
 export { EXPERIENCE } from "./experience.mjs";
 export { EDUCATION } from "./education.mjs";
 export { SKILL_GROUPS, CV_SKILLS } from "./skills.mjs";
-export { PROJECTS, VISIBLE_PROJECTS, PROJECT_CATEGORIES } from "./projects.mjs";
+export { PROJECTS, PROJECT_CATEGORIES } from "./projects.mjs";
 export { CERTIFICATIONS } from "./certifications.mjs";

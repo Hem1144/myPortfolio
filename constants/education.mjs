@@ -13,7 +13,6 @@ export const EDUCATION = [
 		location: "London, United Kingdom",
 		featured: true,
 		result: "",
-		// TODO(hemlal): trim this to the modules you actually took at UEL.
 		modules: [
 			"Machine Learning",
 			"Deep Learning & Neural Networks",

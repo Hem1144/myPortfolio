@@ -5,16 +5,18 @@ import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
 import { Reveal, SectionHeading } from "components";
-import { PROJECT_CATEGORIES, VISIBLE_PROJECTS } from "../../../constants";
+import { PROJECT_CATEGORIES, PROJECTS } from "../../../constants";
+
+/* "All" plus a single category is not a choice — only offer the filter once
+   there is more than one kind of project to filter down to. */
+const SHOW_FILTER = PROJECT_CATEGORIES.length > 2;
 
 export function ProjectsSection() {
 	const [category, setCategory] = useState("All");
 
 	const filtered = useMemo(
 		() =>
-			category === "All"
-				? VISIBLE_PROJECTS
-				: VISIBLE_PROJECTS.filter((project) => project.category === category),
+			category === "All" ? PROJECTS : PROJECTS.filter((project) => project.category === category),
 		[category]
 	);
 
@@ -23,38 +25,39 @@ export function ProjectsSection() {
 			<SectionHeading
 				eyebrow="Projects"
 				title="Things I have built"
-				lede="AI systems and production web applications. Each card links to the live build or the source where one is public."
+				lede="Production web applications, end to end. Each card links to the live build or the source where one is public."
 			/>
 
-			{/* Category filter */}
-			<Reveal delay={0.08} className="mt-10">
-				<div
-					role="tablist"
-					aria-label="Filter projects by category"
-					className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-glass p-1"
-				>
-					{PROJECT_CATEGORIES.map((name) => {
-						const isActive = category === name;
+			{SHOW_FILTER && (
+				<Reveal delay={0.08} className="mt-10">
+					<div
+						role="tablist"
+						aria-label="Filter projects by category"
+						className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-glass p-1"
+					>
+						{PROJECT_CATEGORIES.map((name) => {
+							const isActive = category === name;
 
-						return (
-							<button
-								key={name}
-								type="button"
-								role="tab"
-								aria-selected={isActive}
-								onClick={() => setCategory(name)}
-								className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-									isActive
-										? "bg-accent-400 text-ink-950"
-										: "text-mist hover:bg-glass-strong hover:text-mist-bright"
-								}`}
-							>
-								{name}
-							</button>
-						);
-					})}
-				</div>
-			</Reveal>
+							return (
+								<button
+									key={name}
+									type="button"
+									role="tab"
+									aria-selected={isActive}
+									onClick={() => setCategory(name)}
+									className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+										isActive
+											? "bg-accent-400 text-ink-950"
+											: "text-mist hover:bg-glass-strong hover:text-mist-bright"
+									}`}
+								>
+									{name}
+								</button>
+							);
+						})}
+					</div>
+				</Reveal>
+			)}
 
 			<m.div layout className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 				<AnimatePresence mode="popLayout">
@@ -165,12 +168,6 @@ function ProjectThumb({ project }) {
 							.join("")}
 					</span>
 				</div>
-			)}
-
-			{project.template && (
-				<span className="chip chip-warn absolute left-3 top-3 !text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md">
-					Template — replace
-				</span>
 			)}
 		</div>
 	);

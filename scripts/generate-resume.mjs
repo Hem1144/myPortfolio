@@ -17,7 +17,7 @@ import { PROFILE } from "../constants/profile.mjs";
 import { EXPERIENCE } from "../constants/experience.mjs";
 import { EDUCATION } from "../constants/education.mjs";
 import { CV_SKILLS } from "../constants/skills.mjs";
-import { VISIBLE_PROJECTS } from "../constants/projects.mjs";
+import { PROJECTS } from "../constants/projects.mjs";
 import { CERTIFICATIONS } from "../constants/certifications.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -288,15 +288,12 @@ EXPERIENCE.forEach((job, index) => {
 
 sectionTitle("Projects");
 
-const templateProjects = VISIBLE_PROJECTS.filter((project) => project.template);
-
-VISIBLE_PROJECTS.forEach((project, index) => {
+PROJECTS.forEach((project, index) => {
 	ensureSpace(72);
 
 	const link = project.liveUrl || project.repoUrl;
-	const label = project.template ? `[TEMPLATE - REPLACE] ${project.title}` : project.title;
 
-	headingRow(label, `${project.category} | ${project.year}`);
+	headingRow(project.title, `${project.category} | ${project.year}`);
 
 	if (link) {
 		doc
@@ -314,7 +311,7 @@ VISIBLE_PROJECTS.forEach((project, index) => {
 	doc.moveDown(0.15);
 	bullets(project.bullets.slice(0, 3));
 
-	if (index < VISIBLE_PROJECTS.length - 1) doc.moveDown(0.35);
+	if (index < PROJECTS.length - 1) doc.moveDown(0.35);
 });
 
 /* ── Certifications ─────────────────────────────────────────────────────── */
@@ -337,16 +334,4 @@ CERTIFICATIONS.forEach((cert) => {
 
 doc.end();
 
-/* ── Console report ─────────────────────────────────────────────────────── */
-
-console.log(`✓ CV written to ${path.relative(ROOT, OUTPUT)}`);
-
-if (templateProjects.length > 0) {
-	console.warn(
-		`\n⚠  ${templateProjects.length} placeholder project(s) are in the CV and marked ` +
-			`"[TEMPLATE - REPLACE]":\n` +
-			templateProjects.map((project) => `     - ${project.title}`).join("\n") +
-			`\n   Edit constants/projects.mjs with your real work, then re-run \`npm run resume\`.` +
-			`\n   To drop them entirely, set SHOW_TEMPLATE_PROJECTS = false and remove the entries.\n`
-	);
-}
+console.log(`CV written to ${path.relative(ROOT, OUTPUT)}`);

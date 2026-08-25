@@ -4,9 +4,6 @@
  * Plain data only (no JSX) so the CV generator can import this file directly.
  * `core: true` skills get the filled/accent chip on the site and lead each
  * category line on the CV.
- *
- * TODO(hemlal): prune anything here you would not want to be interviewed on.
- * A shorter, honest list beats a long one every time.
  */
 
 export const SKILL_GROUPS = [

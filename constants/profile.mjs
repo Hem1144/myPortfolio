@@ -21,12 +21,11 @@ export const PROFILE = {
 	summary:
 		"AI Engineer and Full-Stack Developer with an MSc in Artificial Intelligence (University of East London) and three years of professional engineering experience across React, Node.js, Python and MySQL. I work across the whole lifecycle: framing the problem, training and evaluating models, wrapping them in APIs, and shipping the interface people actually use. Particular interest in deep learning, retrieval-augmented generation and agentic AI systems.",
 
-	// TODO(hemlal): update if you have relocated for / after the MSc.
-	location: "Lalitpur, Nepal",
-	locationNote: "Open to remote, hybrid and relocation",
+	location: "London, England",
+	locationNote: "Open to remote, hybrid and on-site roles",
 
 	email: "hemlaldulal7@gmail.com",
-	phone: "+977-9860471144",
+	phone: "+44 7349 649784",
 	website: "https://hemlal-dulal-portfolio.vercel.app",
 	linkedin: "https://www.linkedin.com/in/hemlaldulal/",
 	linkedinLabel: "linkedin.com/in/hemlaldulal",

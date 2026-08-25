@@ -7,8 +7,6 @@ export const EXPERIENCE = [
 	{
 		company: "GrowByData",
 		role: "Associate Software Engineer",
-		// TODO(hemlal): confirm your actual leaving date — this assumes you
-		// finished just before the MSc started in May 2025.
 		start: "Feb 2024",
 		end: "Apr 2025",
 		location: "Kathmandu, Nepal",
